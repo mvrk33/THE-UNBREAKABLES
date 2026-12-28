@@ -10,6 +10,15 @@ A small Windows app that helps people at a desk take healthy breaks. When it is 
 
 > The .exe is not signed yet, so Windows or your company may warn about it or block it. On a work computer, ask IT first.
 
+## About
+
+People who work at a screen often forget to look up, stand up or drink something. Most reminders are easy to click away, and some feel like being watched. The Unbreakables tries another way: a friendly character comes by, asks once, and accepts a no.
+
+- **For whom:** anyone who works at a Windows computer, and workplaces that want to encourage breaks without checking on people.
+- **The idea:** breaks make you strong. The app never shames anyone, never locks the screen, and has no scores or rankings.
+- **Made with:** Rust and plain Windows functions. The characters are original, and are drawn by the processor.
+- **Status:** 0.1.0, an early version. See [what is not tested yet](#not-tested-yet).
+
 ## The team
 
 ![Four animals and six superheroes, with the break each one comes for](docs/images/characters.png)
