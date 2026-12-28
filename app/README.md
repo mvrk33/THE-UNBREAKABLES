@@ -6,34 +6,7 @@ One file. No installation and no administrator rights. The first start shows a f
 
 To remove it: press **Delete everything** on My day, choose **Quit the app** on Home, then delete the .exe. Or by hand: switch **Start with Windows** off in Settings if it is on, choose **Quit the app** on Home, then delete the .exe and the folder `%LOCALAPPDATA%\Unbreakables`.
 
-## What it can and cannot tell
-
-| It can tell | How (all in `src/sense.rs`, plus lock messages in `src/main.rs`) |
-|---|---|
-| Time since the last input | `GetLastInputInfo` |
-| Where the pointer is | `GetCursorPos` |
-| Locked or unlocked | Windows session messages; while locked, it also asks Windows every five seconds (`WTSQuerySessionInformation`), in case the unlock message is missed |
-| Full screen or presenting | `SHQueryUserNotificationState` |
-| Microphone in use, yes or no | state of the recording sessions; no sound is opened |
-| Camera in use, yes or no | Windows' camera activity report; only the "streaming" flag is read. The report also holds the numbers of the programs using the camera; the app does not read them |
-| The edges of one window, to sit on | `WindowFromPoint` at a few points of the screen, then `GetWindowRect`; no title, class or program is asked for |
-
-It has no keyboard or mouse hooks. It does not read keys, text, other windows' titles, app names, the screen, sound or pictures. It has no network code. Windows itself may load a network library (`ws2_32.dll`) into the program along with other parts of Windows.
-
-`python tools/check_exe.py` lists every Windows function linked into the .exe and fails if a forbidden one appears. It also fails on any function that is not in `tools/allowed_functions.txt`, the list of those already looked at. It cannot see a function looked up by name while the app runs, or what is done through COM (the microphone and camera checks, the Startup shortcut, names for screen readers), so a reviewer should read the source too. The list contains `GetWindowText` and `GetForegroundWindow`: the app uses them for its own windows, and to see whether one of its windows is in front. `GetDC` is for drawing in its own windows and measuring text.
-
-## Data
-
-`settings.json` and `diary.json` in `%LOCALAPPDATA%\Unbreakables`. The diary holds the time, the kind of break and how it ended, for the last 90 days; older days are deleted. The limit goes by the clock of the computer. Five minutes to three hours without input is written down as a walk, with the time of the return, unless it began in a call or a presentation. "Can't now", "In 5 min" and a break that is closed by something else within its first ten seconds are not written down.
-
-If a file cannot be read, it is set aside as `diary.unreadable.json` or `settings.unreadable.json` and the user is told; one set aside from the diary is deleted after 90 days. If a file is only in use, nothing is overwritten and the app tries again. **Licences** on the Privacy page writes `licences.txt` into the same folder to show it. **Delete everything** removes all of these. **My day** can export it, open the folder or delete everything. Nothing is sent anywhere.
-
-## For IT
-
-- The .exe is **unsigned** until someone builds it with your certificate (below).
-- Microsoft Defender can block an unsigned build, for example by the attack surface reduction rule "Use advanced protection against ransomware". This happened once during development, when a script started the program; started by hand, it ran. Every new build is a new file for Defender and may be blocked again. The app does nothing to get around this. Please review the app, sign it, and decide whether to allow it.
-- Keep the .exe in a folder that other users cannot write to, not in Downloads or on an open share. Like most programs, it would load a Windows library of the same name (such as `winmm.dll`) from its own folder first.
-- The app itself writes no registry entries (Windows' own "Save as" window, used by Export, may remember the last folder). It starts with Windows only if the user switches that on in Settings (off at first). The switch makes an ordinary shortcut, `The Unbreakables.lnk`, in the user's own Startup folder, and removes it again (`src/startup.rs`). Windows lists it under Settings, Apps, Startup, and can switch it off there; the app does not see that and still shows its own switch as on. If the .exe that the shortcut points to is gone, the next copy that is started takes its place.
+What it can and cannot tell, what it stores, and notes for IT are in [docs/for-it.md](../docs/for-it.md). How to use it is in the [user guide](../docs/user-guide.md).
 
 ## Build
 
@@ -52,6 +25,10 @@ After a change to the libraries, run `python ../tools/make_licences.py`. To sign
 
 Signing contacts the timestamp server. Without a certificate the script builds anyway and says NOT SIGNED.
 
+## Release
+
+Raise the version in `Cargo.toml`, add it to `CHANGELOG.md`, and push a tag such as `v0.2.0`. GitHub then builds the .exe from that source, runs the tests and `check_exe.py`, and publishes it (`.github/workflows/build.yml`). That .exe is unsigned.
+
 ## Test
 
     cargo test
@@ -64,7 +41,7 @@ This opens the real windows and checks that prompts don't take the keyboard focu
 
     cargo run --features dev -- --data C:\some\test\folder --offscreen 1 --dpi 192 --fit report.txt
 
-This measures whether all words fit on every page and in every bubble, with ordinary and with the largest settings, and whether anything stays behind. `--cost report.txt` measures the processor use of a character with an open bubble on the screen. `--shot picture.png --show offer:walk` (or `guide:`, `done:`, `later:`) saves a picture of character and bubble together; add `--dpi 192`, `--stand 60` (where it stands), `--cast unbreakables` or `--who stormwell`.
+This measures whether all words fit on every page and in every bubble, with ordinary and with the largest settings, and whether anything stays behind. `--cost report.txt` measures the processor use of a character with an open bubble on the screen. `--shot picture.png --show offer:walk` (or `guide:`, `done:`, `later:`) saves a picture of character and bubble together; `--film folder --who dog` saves a whole visit as a row of pictures; add `--dpi 192`, `--stand 60` (where it stands), `--cast unbreakables` or `--who stormwell`.
 
     cargo run --features dev -- --data C:\some\test\folder --live report.txt
 

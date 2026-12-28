@@ -1048,6 +1048,38 @@ fn write_icon(file: &str) {
 }
 
 /// Returns true if it did its work and the program should end.
+/// One visit as a row of pictures, for the guide: it comes in, asks, and the break begins.
+/// Each file is named after its time in milliseconds.
+fn film_visit(dir: &str, who: &str) {
+    use crate::{pet, story};
+    std::fs::create_dir_all(dir).unwrap();
+    let k = KINDS.into_iter().find(|k| story::comes_for(story::person(who), *k)).expect("a break");
+    app(|a| {
+        a.store.settings.cast = "both".into();
+        a.store.settings.chime = false;
+        a.turns = [story::turn_of("both", k, who); 4];
+        a.engine.opened(k);
+        a.coming = Some((k, sense::now(), sense::now() + 25_000));
+    });
+    pet::visit(who, false);
+    let (t, mut asked, mut going) = (sense::now(), None, None);
+    while sense::now() - t < 40_000 {
+        let now = sense::now();
+        if card::is_open() && asked.is_none() {
+            asked = Some(now);
+        }
+        if asked.is_some_and(|a| now - a > 2_500) && going.is_none() {
+            press(card::window().unwrap(), 1);
+            going = Some(now);
+        }
+        if going.is_some_and(|g| now - g > 5_000) {
+            break;
+        }
+        scene(true).save_png(format!("{dir}/{:05}.png", now - t)).unwrap();
+        pump(60);
+    }
+}
+
 pub fn dev_run(main: HWND) -> bool {
     if let Some(f) = dev("--check") {
         check(&f);
@@ -1077,13 +1109,18 @@ pub fn dev_run(main: HWND) -> bool {
         write_icon(&f);
         return true;
     }
+    if let Some(d) = dev("--film") {
+        film_visit(&d, &dev("--who").unwrap_or("dog".into()));
+        return true;
+    }
     let Some(file) = dev("--shot") else { return false };
     let show = dev("--show").unwrap_or("offer:eyes".into());
     if let Some(s) = dev("--cast") {
         app(|a| a.store.settings.cast = s);
     }
     app(|a| {
-        a.store.settings.chime = false;
+        // No sound with a picture, but Settings shows what is usual.
+        a.store.settings.chime = ["tour", "settings"].iter().any(|s| show.starts_with(s));
         a.store.settings.toured = true;
         a.turns = [dev("--turn").and_then(|v| v.parse().ok()).unwrap_or(0); 4];
     });
