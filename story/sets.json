@@ -1,0 +1,58 @@
+{
+"sets": [
+{"id": "animals", "name": "Animals", "comic": false, "header": ["eagle", "dog", "elephant", "cat"],
+ "about": "Four animals have moved into the office. They can't understand how people work.",
+ "cast": [
+  {"id": "eagle", "name": "The Eagle", "break": "eyes", "face": [140, 92], "colors": ["#cfe3ec", "#b4d0dc", "#e6f1f5"], "light": true,
+   "offer": ["I can spot a mouse from the sky. Look outside.", "Find the farthest thing you can see. I've picked mine.", "The screen will still be there. I'm sitting on it.", "Look up. There's a whole distance out there."],
+   "done": ["Good look around. That's the whole job.", "Nicely done. I saw a pigeon."],
+   "later": "Five minutes. I'll circle.", "no": "That's fine. I'm not going anywhere."},
+  {"id": "dog", "name": "The Dog", "break": "walk", "face": [152, 84], "colors": ["#f3e2c3", "#e3cda3", "#faf0dc"], "light": true,
+   "offer": ["I've been ready since this morning. No pressure.", "I have the leash. You pick the route.", "Shall we see if the corridor has changed?", "One lap. I'll pretend it was your idea."],
+   "done": ["Best walk so far. They're all the best walk.", "You came back! So did I."],
+   "later": "Five minutes. I'll wait by the door.", "no": "That's all right. I'll keep the leash handy."},
+  {"id": "elephant", "name": "The Elephant", "break": "water", "face": [144, 92], "colors": ["#cfe8e0", "#b2d5ca", "#e6f4ef"], "light": true,
+   "offer": ["I never forget a drink. I'll remember yours too.", "I brought a glass. It's a long way up.", "I'm having some water. Join me?", "One glass of water. No trunk needed."],
+   "done": ["Noted. I'll remember that one.", "Good. That's one I won't forget."],
+   "later": "Five minutes. I'll remember. I always do.", "no": "That's all right. The water can wait."},
+  {"id": "cat", "name": "The Cat", "break": "stretch", "face": [150, 112], "colors": ["#f6d9cf", "#e8bfb1", "#fbebe5"], "light": true,
+   "offer": ["I'm an expert at this. Join me.", "Arms first. Then the rest, if you like.", "I do this between naps. You can do it between emails.", "Watch me. Then do it your way."],
+   "done": ["Very good. You stretch like a cat.", "That's the whole secret. You're welcome."],
+   "later": "Five minutes. I'll nap.", "no": "Fine by me. I was asleep anyway."}
+ ]},
+{"id": "unbreakables", "name": "Superheroes", "comic": true, "header": ["jetstride", "farglow", "stormwell", "daybreak"],
+ "about": "Five superheroes and one villain. They all want the same thing: your break.",
+ "cast": [
+  {"id": "jetstride", "name": "Jetstride", "break": "walk", "face": [128, 61], "colors": ["#f6a552", "#f9ba78", "#dc8230"], "light": true,
+   "offer": ["Short lap? I'll keep the jets on low.", "I fly everywhere. A walk sounds like an adventure.", "Ready for take-off? Slow is fine too.", "I can cross the city in a minute. Let's take the slow way."],
+   "done": ["Smooth landing. Welcome back.", "Good lap. The jets enjoyed the rest."],
+   "later": "Five minutes. Engines on standby.", "no": "No problem. I'll come back later."},
+  {"id": "farglow", "name": "Farglow", "break": "eyes", "face": [128, 61], "colors": ["#cdb9ef", "#dccdf6", "#a88fdb"], "light": true,
+   "offer": ["My beam reaches the horizon. Look along it?", "Look far away with me. I'll light it up.", "Pick a faraway spot. I'll guard the screen.", "Eyes on the distance. Mine glow. Yours can just rest."],
+   "done": ["That was far. The night watch is happy.", "Good look. The horizon says hello."],
+   "later": "Five minutes. I'll dim the lights.", "no": "That's fine. I'll stay on watch."},
+  {"id": "skyline", "name": "Skyline", "break": "stretch", "face": [128, 61], "colors": ["#c3ead2", "#d8f3e2", "#8ecda8"], "light": true,
+   "offer": ["Arms up, as if you could touch a rooftop.", "Reach for the skyline. I'll hold the rope.", "I stretch before every climb. Join me?", "Stretch tall. The city does it all the time."],
+   "done": ["Good reach. The rooftops noticed.", "Loose and light. The skyline agrees."],
+   "later": "Five minutes. I'll enjoy the view.", "no": "No worries. The rooftops can wait."},
+  {"id": "stormwell", "name": "Stormwell", "break": "water", "face": [128, 61], "colors": ["#a9d8ee", "#c4e6f5", "#72b5d6"], "light": true,
+   "offer": ["I carry the storm. For you, one glass will do.", "Thunder is thirsty work. Drink with me?", "One glass of water. I've kept the lightning out of it.", "I called for rain. The tap was quicker."],
+   "done": ["Well done. The thunder can rest.", "The sea salutes you."],
+   "later": "Five minutes. I'll hold back the tide.", "no": "Fair enough. The sea is patient."},
+  {"id": "daybreak", "name": "Daybreak", "break": "walk", "face": [128, 61], "colors": ["#2d4478", "#3a5490", "#6c86c4"], "light": false,
+   "offer": ["I carry the daylight. You pick the way.", "I brought some sun. Come for a short walk?", "A few steps, and I'll light the corridor.", "Walk with me. I'll be the sunny side."],
+   "done": ["Welcome back. You brought some light in.", "A bright little walk. Thank you."],
+   "later": "Five minutes. The sun can wait.", "no": "That's all right. I rise every day."},
+  {"id": "timeout", "name": "Baron Timeout", "break": "any", "face": [128, 61], "colors": ["#ecd9a8", "#f5e8c8", "#cbaf68"], "light": true,
+   "offer": ["I have stopped every clock. Take your break.", "Here is my evil plan: a short break.", "Every clock obeys me. This one says: break time.", "Even my schemes have a pause in them."],
+   "done": ["My plan worked. You had a break.", "Excellent. The clocks may move again."],
+   "later": "Five minutes. I'll talk to the clock.", "no": "Very well. Even a villain can wait."}
+ ]}
+],
+"guide": {
+ "eyes": ["Pick the farthest thing you can see.", "Let your eyes rest there.", "Blink a few times.", "Nearly there. Stay with the view."],
+ "walk": ["Off you go. Any direction is fine.", "No need to hurry.", "Fresh air or a window is a bonus.", "Head back whenever you like."],
+ "water": [],
+ "stretch": ["Reach for the ceiling.", "Only as far as feels good.", "Roll your shoulders, slowly.", "Last one. Let your arms drop."]
+}
+}

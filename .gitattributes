@@ -1,0 +1,5 @@
+# Keep every file exactly as it is, line endings too
+* -text
+*.pack binary
+*.png binary
+*.ico binary

@@ -1,0 +1,20 @@
+# Built by app/build.ps1; give it to people as a release, not in the source
+/dist/
+target/
+__pycache__/
+*.pyc
+
+# Older casts, drafts and samples, no longer used
+/old-cast/
+/preview/
+/art/samples/*
+!/art/samples/heroes_in_app.png
+/tools/fur/new_heroes/
+
+# Data of the app and local settings
+diary*.json
+settings*.json
+.claude/
+.vscode/
+desktop.ini
+Thumbs.db
